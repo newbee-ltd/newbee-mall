@@ -28,6 +28,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
@@ -50,7 +51,10 @@ public class UploadController {
     @ResponseBody
     public Result upload(HttpServletRequest httpServletRequest, @RequestParam("file") MultipartFile file) throws URISyntaxException, IOException {
         String fileName = file.getOriginalFilename();
-        BufferedImage bufferedImage = ImageIO.read(file.getInputStream());
+        BufferedImage bufferedImage;
+        try (InputStream inputStream = file.getInputStream()) {
+            bufferedImage = ImageIO.read(inputStream);
+        }
         if (bufferedImage == null) {
             return ResultGenerator.genFailResult("请上传图片类型的文件");
         }
@@ -94,7 +98,10 @@ public class UploadController {
                 }
                 total += 1;
                 MultipartFile file = multiRequest.getFile(iter.next());
-                BufferedImage bufferedImage = ImageIO.read(file.getInputStream());
+                BufferedImage bufferedImage;
+                try (InputStream inputStream = file.getInputStream()) {
+                    bufferedImage = ImageIO.read(inputStream);
+                }
                 // 只处理图片类型的文件
                 if (bufferedImage != null) {
                     multipartFiles.add(file);
