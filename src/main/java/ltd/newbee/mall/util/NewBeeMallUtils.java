@@ -3,6 +3,7 @@ package ltd.newbee.mall.util;
 import org.springframework.util.StringUtils;
 
 import java.net.URI;
+import java.util.Locale;
 
 /**
  * @author 13
@@ -23,7 +24,7 @@ public class NewBeeMallUtils {
         if (!StringUtils.hasText(value)) {
             return "";
         }
-        value = value.toLowerCase();
+        value = value.toLowerCase(Locale.ROOT);
         value = value.replaceAll("<", "& lt;").replaceAll(">", "& gt;");
         value = value.replaceAll("\\(", "& #40;").replaceAll("\\)", "& #41;");
         value = value.replaceAll("'", "& #39;");
